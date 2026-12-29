@@ -2,6 +2,9 @@ package lab.riorise.delaytool
 
 import android.app.Activity
 import android.os.Bundle
+import android.content.Intent
+import android.net.Uri
+import android.provider.Settings
 import android.graphics.Typeface
 import android.view.ViewGroup
 import android.widget.Button
@@ -71,6 +74,18 @@ class MainActivity : Activity() {
             setOnClickListener { stopTest() }
         }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
         root.addView(buttons)
+        root.addView(Button(this).apply {
+            text = "BẬT CỬA SỔ NỔI"
+            setOnClickListener {
+                if (Settings.canDrawOverlays(this@MainActivity)) {
+                    startService(Intent(this@MainActivity, OverlayService::class.java))
+                    appendLog("Đã yêu cầu hiển thị cửa sổ nổi.")
+                } else {
+                    val intent = Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:" + packageName))
+                    startActivity(intent)
+                }
+            }
+        })
         root.addView(Button(this).apply {
             text = "GỬI 8 REQUEST CÙNG LÚC"
             setOnClickListener { testDuplicateRequests() }
