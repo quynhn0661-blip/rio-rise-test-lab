@@ -19,8 +19,8 @@ class OverlayService : Service() {
     private val handler = Handler(Looper.getMainLooper())
     private val refresh = object : Runnable {
         override fun run() {
-            status?.text = "Trạng thái: " + if (running) "ĐANG CHẠY" else "ĐÃ DỪNG"
-            counter?.text = "Requests: " + requestCount
+            status?.text = "Trạng thái: " + if (TestController.running) "ĐANG CHẠY" else "ĐÃ DỪNG"
+            counter?.text = "Requests: " + TestController.requestCount
             handler.postDelayed(this, 500)
         }
     }
