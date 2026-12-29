@@ -1,0 +1,12 @@
+{
+  "name": "rio-rise-test-server",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local test backend for Rio Rise Test Lab",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
