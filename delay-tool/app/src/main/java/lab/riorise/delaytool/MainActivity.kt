@@ -12,14 +12,14 @@ import android.widget.TextView
 import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
-import java.util.concurrent.Executors
+import java.util.UUID\nimport java.util.concurrent.Executors
 import java.util.concurrent.ScheduledExecutorService
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicInteger
 
 class MainActivity : Activity() {
-    private val executor = Executors.newSingleThreadExecutor()
+    private val executor = Executors.newFixedThreadPool(8)
     private var scheduler: ScheduledExecutorService? = null
     private val running = AtomicBoolean(false)
     private val count = AtomicInteger(0)
@@ -71,6 +71,10 @@ class MainActivity : Activity() {
             setOnClickListener { stopTest() }
         }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
         root.addView(buttons)
+        root.addView(Button(this).apply {
+            text = "TEST 8 REQUEST TRÙNG"
+            setOnClickListener { testDuplicateRequests() }
+        })
 
         status = TextView(this).apply { text = "Trạng thái: Đã dừng • Requests: 0"; textSize = 16f }
         root.addView(status)
@@ -101,6 +105,23 @@ class MainActivity : Activity() {
             val key = "delay-tool-" + uid + "-" + requestNo
             executor.execute { sendCredit(base, uid, credits, key, requestNo) }
         }, 0, interval, TimeUnit.MILLISECONDS)
+        updateStatus()
+    }
+
+    private fun testDuplicateRequests() {
+        val base = endpoint.text.toString().trim().trimEnd('/')
+        val uid = userId.text.toString().trim()
+        val credits = amount.text.toString().toIntOrNull()
+        if (base.isBlank() || uid.isBlank() || credits == null || credits <= 0) {
+            appendLog("Lỗi: kiểm tra URL, user ID và amount.")
+            return
+        }
+        val sharedKey = "duplicate-test-" + UUID.randomUUID().toString()
+        appendLog("Gửi 8 request đồng thời dùng chung một idempotency key.")
+        repeat(8) {
+            val requestNo = count.incrementAndGet()
+            executor.execute { sendCredit(base, uid, credits, sharedKey, requestNo) }
+        }
         updateStatus()
     }
 
