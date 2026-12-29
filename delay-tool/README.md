@@ -23,3 +23,7 @@ For the Android emulator, `http://10.0.2.2:3000` points to the host machine. On 
 
 ## Safety and limitations
 This MVP is only for the project's independent test server. Never point it at official game services or real accounts/currency. It is not yet a floating overlay. The server currently stores balances and idempotency records in memory, so all data resets when it restarts; this is a prototype, not production storage.
+
+
+## Build status
+The Android debug APK is built by GitHub Actions workflow `Build Delay Tool APK` on pushes to this directory.
