@@ -72,7 +72,7 @@ class MainActivity : Activity() {
         }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
         root.addView(buttons)
         root.addView(Button(this).apply {
-            text = "TEST 8 REQUEST TRÙNG"
+            text = "GỬI 8 REQUEST CÙNG LÚC"
             setOnClickListener { testDuplicateRequests() }
         })
 
