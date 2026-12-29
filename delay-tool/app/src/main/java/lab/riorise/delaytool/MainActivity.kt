@@ -116,11 +116,12 @@ class MainActivity : Activity() {
             appendLog("Lỗi: kiểm tra URL, user ID và amount.")
             return
         }
-        val sharedKey = "duplicate-test-" + UUID.randomUUID().toString()
-        appendLog("Gửi 8 request đồng thời dùng chung một idempotency key.")
-        repeat(8) {
+        val batchId = UUID.randomUUID().toString()
+        appendLog("Gửi 8 request đồng thời với 8 mã giao dịch riêng. Cả 8 đều được cộng nếu server xử lý thành công.")
+        repeat(8) { index ->
             val requestNo = count.incrementAndGet()
-            executor.execute { sendCredit(base, uid, credits, sharedKey, requestNo) }
+            val uniqueKey = "batch-" + batchId + "-request-" + (index + 1)
+            executor.execute { sendCredit(base, uid, credits, uniqueKey, requestNo) }
         }
         updateStatus()
     }
