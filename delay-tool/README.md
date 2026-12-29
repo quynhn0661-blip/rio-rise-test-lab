@@ -1,17 +1,25 @@
 # Rio Rise Delay Tool (Android MVP)
 
-A standalone Android test client for the isolated Rio Rise Test Lab server.
+A standalone Android client for the isolated Rio Rise Test Lab server.
 
 ## Current features
-- Start / Stop request loop
-- Configurable API base URL, test user ID, test IC amount, and delay
+- Start / Stop scheduled request loop
+- Configurable test-server URL, test user ID, test IC amount, and delay
 - Request counter and response/error log
-- Sends an idempotency key per request
+- **TEST 8 REQUEST TRÙNG** sends eight simultaneous requests with the same idempotency key; exactly one should credit the test wallet and the rest should return duplicate results
+- Each normal scheduled request receives its own idempotency key
 
 ## Build
-Open the `delay-tool` folder in Android Studio, or use the repository GitHub Actions workflow to build the debug APK.
+Open the `delay-tool` folder in Android Studio, or use the GitHub Actions workflow to build a debug APK.
 
-For the Android emulator, `http://10.0.2.2:3000` points to the host machine. On a physical phone, enter the reachable LAN or deployed test-server URL instead.
+For the Android emulator, `http://10.0.2.2:3000` points to the host machine. On a physical phone, enter a reachable LAN or deployed test-server URL.
+
+## Test flow
+1. Start the isolated test server.
+2. Open the app and enter the server URL.
+3. Set a test user ID and test IC amount.
+4. Tap **TEST 8 REQUEST TRÙNG** and inspect the response log. One response should have `duplicate: false`; the remaining responses should have `duplicate: true`.
+5. Check the test wallet using `GET /api/wallet/<userId>`.
 
 ## Safety and limitations
-This MVP is only intended for the project's independent test server. Do not point it at official game services or use real accounts/currency. It is not an overlay yet, and concurrent duplicate-request mode is planned next.
+This MVP is only for the project's independent test server. Never point it at official game services or real accounts/currency. It is not yet a floating overlay. The server currently stores balances and idempotency records in memory, so all data resets when it restarts; this is a prototype, not production storage.
